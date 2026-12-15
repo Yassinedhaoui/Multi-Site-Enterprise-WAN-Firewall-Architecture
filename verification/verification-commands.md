@@ -2,6 +2,26 @@
 
 Source: report §§ 3.3–3.8 and 3.9.1. Commands below are shown as in the report unless marked otherwise. Timers, counters and latency are snapshots, not fixed pass criteria. The report’s summary claims Datacenter access from all branches; the only detailed host-to-host test shown is Datacenter → Tunis. No separate Mahdia/Djerba end-to-end host test or complete LAN isolation matrix is shown.
 
+## Visual evidence
+
+These PNGs are direct crops of CLI text printed in the report, not recreated terminal screenshots. The LDP neighbor image joins two report-page crops with a white separator.
+
+| Image | Caption |
+| --- | --- |
+| [CE-DCI CLI](ce-datacenter-cli.png) | Interfaces, OSPF neighbor and printed self-ping. |
+| [CE-TUNIS CLI](ce-tunis-cli.png) | Interfaces, OSPF neighbor and printed self-ping. |
+| [CE-MAHDIA CLI](ce-mahdia-cli.png) | Interfaces, OSPF neighbor and printed self-ping. |
+| [CE-DJERBA CLI](ce-djerba-cli.png) | Interfaces, OSPF neighbor and printed self-ping. |
+| [R1 OSPF neighbors](ospf-neighbors-r1.png) | Core neighbors and CE-DCI adjacency. |
+| [R3 OSPF neighbors](ospf-neighbors-r3.png) | Core neighbors and Mahdia/Djerba CE adjacencies. |
+| [R1 LDP neighbors](ldp-neighbors.png) | R2 and R3 sessions across report pages 40–41. |
+| [R1 LDP bindings](ldp-bindings.png) | Loopback labels and `imp-null`. |
+| [BGP VPNv4 summaries](bgp-vpnv4.png) | R1, R2 and R3 received-prefix counts. |
+| [R3 VRF routing table](vrf-client-routing-table.png) | Datacenter/Tunis DMZ and Mahdia/Djerba LAN routes. |
+| [Datacenter → Tunis ping](ping-datacenter-to-tunis.png) | Five VPCS replies. |
+| [Datacenter → Tunis traceroute](traceroute-datacenter-to-tunis.png) | Seven-hop VPCS trace. |
+| [LAN isolation](lan-isolation.png) | CE-DJERBA → Datacenter LAN gateway; `0/5`. |
+
 ## 1. CE interfaces and OSPF neighbors
 
 Run on CE-DCI, CE-TUNIS, CE-MAHDIA and CE-DJERBA:

@@ -1,0 +1,65 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Python and extraction tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+
+# Local reports, temporary output and logs (PDFs are not tracked)
+*.pdf
+*.tmp
+*.temp
+*.bak
+*.backup
+*.log
+/tmp/
+
+# Secrets and sensitive exports (keep sanitized documentation in configs/)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.ovpn
+*.pcap
+*.pcapng
+*.cap
+config.xml
+
+# GNS3: keep small, sanitized .gns3 project files; ignore images and runtime
+*.gns3project
+*.gns3a
+*.iourc
+*.qcow
+*.qcow2
+*.vmdk
+*.vdi
+*.ova
+*.ovf
+*.iso
+*.img
+*.bin
+*.dynamips
+*.vhd
+*.vhdx
+*.zip
+*.7z
+*.tar
+*.tar.gz
+/gns3/images/
+/gns3/projects/
+/gns3/project-files/
+/gns3/runtime/

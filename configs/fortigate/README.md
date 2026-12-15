@@ -6,6 +6,10 @@
 
 Sources: report §§ 1.3, 1.6, 2.6.6, 2.7 and 3.9.2; Figure 2.8 (initial design) and Table 2.7 (firewall comparison).
 
+![Initial proposed architecture showing FortiGate at each site](../../topology/architecture-proposed.png)
+
+*Figure 2.8 is a design-only image; FortiGate was not deployed in the lab.*
+
 ## Initial design only
 
 Figure 2.8 depicts FortiGate at each site. The table inside that figure assigns the following `port1` addresses toward the CE; these are **design values only** and must not be mistaken for deployed pfSense WAN addresses.
