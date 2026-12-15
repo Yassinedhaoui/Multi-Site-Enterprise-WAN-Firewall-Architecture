@@ -2,6 +2,17 @@
 
 This plan records the **implemented GNS3 lab** from report Tables 2.8–2.10, 3.2–3.5 and 3.7, Figures 2.8 and 3.1, and §3.8. Masks are shown in the report’s CIDR notation (`/24`, `/30`, `/32`). `Not documented` means no value is shown; it is not an address placeholder. `Global` means outside VRF `CLIENT`. No named VRF is documented on CE routers, pfSense or hosts. No separate P router is named; R1, R2 and R3 are PEs.
 
+## Visual references
+
+| Image | Caption |
+| --- | --- |
+| [Implemented GNS3 topology](topology-diagram.png) | Figure 3.1: R1/R2/R3, CE routers, pfSense and site endpoints. |
+| [Initial proposed architecture](architecture-proposed.png) | Figure 2.8: FortiGate design only; firewall–CE `.1`/`.2` assignments differ from the lab. |
+| [Site addressing](site-addressing.png) | Table 2.8: LAN, DMZ and site transit networks. |
+| [Backbone addressing](backbone-addressing.png) | Table 2.9: R1–R2, R1–R3 and R2–R3 networks. |
+| [OSPF Router-IDs](ospf-router-ids.png) | Table 2.10: CE and PE identifiers. |
+| [Backbone layers and VRF identifiers](backbone-protocols-vrf.png) | Tables 3.6–3.7: protocol layers, loopbacks and Route Distinguishers. |
+
 ## Site networks
 
 | Site | Internal LAN | DMZ | pfSense ↔ CE transit | CE ↔ PE transit |

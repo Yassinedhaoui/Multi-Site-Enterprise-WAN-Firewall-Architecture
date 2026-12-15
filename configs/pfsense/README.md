@@ -6,6 +6,18 @@ Four pfSense instances were deployed in GNS3: **pfSense-DCI**, **pfSense-TUNIS**
 
 Sources: report §§ 1.3, 1.5, 2.2, 2.6.6, 3.1–3.6 and 3.8–3.9; Tables 3.2–3.5.
 
+## Visual references
+
+| Image | Caption |
+| --- | --- |
+| [pfSense-DCI interfaces](../../docs/assets/pfsense-datacenter-interfaces.png) | Table 3.2: WAN, LAN and DMZ. |
+| [pfSense-TUNIS interfaces](../../docs/assets/pfsense-tunis-interfaces.png) | Table 3.3: WAN, LAN and DMZ. |
+| [pfSense-MAHDIA interfaces](../../docs/assets/pfsense-mahdia-interfaces.png) | Table 3.4: WAN and LAN only. |
+| [pfSense-DJERBA interfaces](../../docs/assets/pfsense-djerba-interfaces.png) | Table 3.5: WAN and LAN only. |
+| [WAN reserved-network fix](../../docs/assets/pfsense-wan-reserved-networks.png) | Section 3.9.1 text: disable private/bogon blocking on the private WAN; not a GUI screenshot. |
+| [Security requirements](../../docs/assets/firewall-security-requirements.png) | Section 2.2.1 text: isolation, explicit filtering and source-preserving outbound NAT; requirements are not applied-rule screenshots. |
+| [Generic pfSense dashboard](../../docs/assets/pfsense-dashboard.png) | Figure 2.7: Wikimedia illustration, not the lab configuration; external identifiers and example IPs are redacted. |
+
 ## Interfaces
 
 | Appliance | WAN `em0` | LAN `em1` | OPT1/DMZ `em2` |
