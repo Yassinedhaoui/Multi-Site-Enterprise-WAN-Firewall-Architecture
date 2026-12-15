@@ -5,9 +5,7 @@
 This PFA (final-year) project for **Next Step** designs and simulates a secure WAN connecting a central Datacenter (HQ) with three Tunisian branch offices: **Tunis (BR1)**, **Mahdia (BR2)** and **Djerba (BR3)**. The GNS3 lab uses Cisco IOS provider-edge (PE) and customer-edge (CE) routers, an MPLS L3VPN backbone, and pfSense firewalls. The Datacenter hosts shared application resources; its DMZ is intended to be reachable from the branches while internal LANs remain isolated from other sites.
 
 - Academic year: **2025–2026**; program: Network and Systems Engineering, ISSAT Gafsa.
-- Author and supervisor names: `[REDACTED]`.
-- Source: supplied PFA report, especially §§ 1.3–1.7, 2.6–2.8 and 3.1–3.9. The report is not included in this checkout.
-
+- Author and supervisor names: Mme Khouloud ADOUNI .
 ## Network architecture and objectives
 
 | Site | Role | Firewall | CE router | PE router |
@@ -44,7 +42,7 @@ Technical objectives: interconnect all sites; provide access to shared Datacente
 ## Logical segmentation and security
 
 | PE | Loopback0 / BGP-LDP ID | Route Distinguisher | Route Target import | Route Target export |
-| --- | --- | --- | --- | --- |
+| ---| --- | --- | --- | --- |
 | R1 | `10.0.0.1/32` | `65000:1` | `65000:100` | `65000:100` |
 | R2 | `10.0.0.2/32` | `65000:2` | `65000:100` | `65000:100` |
 | R3 | `10.0.0.3/32` | `65000:3` | `65000:100` | `65000:100` |
