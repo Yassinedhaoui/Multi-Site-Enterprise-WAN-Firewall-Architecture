@@ -63,3 +63,10 @@ config.xml
 /gns3/projects/
 /gns3/project-files/
 /gns3/runtime/
+
+*.qcow2
+*.vmdk
+*.vdi
+*.iso
+*.pcap
+*.pcapng
