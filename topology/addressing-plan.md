@@ -7,7 +7,7 @@ This plan records the **implemented GNS3 lab** from report Tables 2.8–2.10, 3.
 | Image | Caption |
 | --- | --- |
 | [Implemented GNS3 topology](topology-diagram.png) | Figure 3.1: R1/R2/R3, CE routers, pfSense and site endpoints. |
-| [Initial proposed architecture](architecture-proposed.png) | Figure 2.8: FortiGate design only; firewall–CE `.1`/`.2` assignments differ from the lab. |
+| [Initial architecture proposal](../configs/pfsense/architecture-proposed.png) | Figure 2.8: pfSense reference only; firewall–CE `.1`/`.2` assignments differ from the implemented pfSense lab. |
 | [Site addressing](site-addressing.png) | Table 2.8: LAN, DMZ and site transit networks. |
 | [Backbone addressing](backbone-addressing.png) | Table 2.9: R1–R2, R1–R3 and R2–R3 networks. |
 | [OSPF Router-IDs](ospf-router-ids.png) | Table 2.10: CE and PE identifiers. |
@@ -82,6 +82,6 @@ Endpoint assignments are shown in Figure 2.8 and corroborated by OSPF/LDP neighb
 
 PE `Loopback0` addresses are global BGP/LDP IDs. The CE Router-IDs are not documented as loopbacks. The `*.10` IDs above are observed OSPF neighbor IDs, not documented loopback addresses.
 
-## FortiGate design-only discrepancy
+## pfSense addressing versus the initial proposal
 
-The **initial** Figure 2.8 (not the deployed lab) shows FortiGate `port1` toward the CE, `port2` toward the LAN, and `port3` toward the Datacenter server or Tunis test PC. Its firewall–CE table assigns `172.16.1.2`, `172.16.2.2`, `172.16.3.2`, `172.16.4.2` to FortiGate and the corresponding `.1` to each CE. The implemented pfSense tables and CE output reverse those assignments: **pfSense is `.1`; CE `Gi0/0` is `.2`**. The implemented values are used in this plan. No FortiGate deployment or FortiGate configuration is documented.
+The **initial** Figure 2.8 (not the deployed lab) assigns `172.16.1.2`, `172.16.2.2`, `172.16.3.2` and `172.16.4.2` to the firewall side of the CE links and the corresponding `.1` addresses to each CE. The implemented pfSense tables and CE output reverse those assignments: **pfSense `em0` is `.1`; CE `Gi0/0` is `.2`**. This plan uses the implemented pfSense values; the proposal is retained only as a reference.
