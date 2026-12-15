@@ -25,7 +25,7 @@ Technical objectives: interconnect all sites; provide access to shared Datacente
 
 ![Implemented GNS3 topology showing four sites, pfSense firewalls, CE routers and the R1–R3 backbone](topology/topology-diagram.png)
 
-*Report Figure 3.1 (PDF page 36): the implemented lab. R1 serves the Datacenter, R2 serves Tunis, and R3 serves both Mahdia and Djerba. The initial FortiGate design is shown separately in the gallery below.*
+*Report Figure 3.1 (PDF page 36): the implemented pfSense lab. R1 serves the Datacenter, R2 serves Tunis, and R3 serves both Mahdia and Djerba. The initial architecture proposal is retained separately as a [pfSense reference](configs/pfsense/README.md).*
 
 ## Technologies and protocol roles
 
@@ -39,7 +39,6 @@ Technical objectives: interconnect all sites; provide access to shared Datacente
 | VRF `CLIENT` | A single customer VRF instantiated on each PE; all four sites participate. PE–CE interfaces belong to it; core interfaces and PE loopbacks are global. |
 | MP-iBGP / VPNv4 | Exchanges VPN routes between PE loopbacks in AS `65000`. Each PE peers with the other two. |
 | pfSense `2.7.2-RELEASE` (`amd64`) | Per-site stateful firewall; WAN/LAN/DMZ segmentation, filtering and NAT. |
-| FortiGate | Originally specified and retained as the production migration option; **not deployed or configured** in the GNS3 lab. |
 | VPCS | Simulates the Datacenter DMZ server and Tunis DMZ test PC (`PC1`). |
 
 ## Logical segmentation and security
@@ -53,7 +52,6 @@ Technical objectives: interconnect all sites; provide access to shared Datacente
 The RD distinguishes VPNv4 prefixes on different PEs; the shared import/export RT enables exchange between the sites. The single VRF does **not** mean each site has its own VRF or that internal LANs are exposed. The report describes explicit firewall rules between LAN, DMZ and WAN, with internal LANs inaccessible from other sites and the Datacenter DMZ explicitly accessible from branches. The R3 routing table also shows Mahdia/Djerba LAN prefixes; route visibility is not proof of permitted access. The exact firewall rule syntax, service ports and NAT rule entries are not provided.
 
 - pfSense: manual outbound NAT is described as the way to preserve real source addresses for inter-site traffic. Every pfSense WAN had **Block private networks** and **Block bogon networks** disabled because it faces a private backbone, not the Internet. Default routes on the firewalls were an objective; no exact routing configuration is shown. See [pfSense summary](configs/pfsense/README.md).
-- FortiGate: planned, not deployed; no FortiGate rules, NAT, routing or VPN settings are documented as applied. See [FortiGate summary](configs/fortigate/README.md).
 - IPsec inter-site encryption, CARP high availability, application filtering/IDS/IPS and Ansible automation are future improvements, not implemented features.
 
 ## Verification and testing
@@ -76,10 +74,6 @@ The report contains **11 embedded images**; only the **9 technical figures** are
 <summary>Open the full image gallery (31 additional images)</summary>
 
 ### Topology and addressing
-
-**Initial architecture (Figure 2.8):** FortiGate was planned, not deployed; the firewall–CE `.1`/`.2` assignments differ from the implemented pfSense lab.
-
-![Initial proposed FortiGate architecture and addressing](topology/architecture-proposed.png)
 
 **Site networks (Table 2.8):** LAN, DMZ and site transit networks from the report.
 
@@ -151,7 +145,11 @@ The report contains **11 embedded images**; only the **9 technical figures** are
 
 ![CE-DJERBA ping to the Datacenter LAN gateway](verification/lan-isolation.png)
 
-### Firewall and security
+### pfSense firewall and security
+
+**Initial architecture proposal (Figure 2.8):** Preserved as a pfSense reference, not as a deployed configuration; its firewall–CE `.1`/`.2` assignments differ from the implemented pfSense lab.
+
+![Initial architecture proposal retained as a pfSense reference](configs/pfsense/architecture-proposed.png)
 
 **pfSense-DCI interfaces (Table 3.2):** WAN, LAN and DMZ assignments.
 
@@ -216,8 +214,9 @@ The report contains **11 embedded images**; only the **9 technical figures** are
 ├── .gitignore                        # Heavy/temporary files and sensitive exports
 ├── README.md                         # Project overview and visual evidence
 ├── configs/
-│   ├── fortigate/README.md           # Planned FortiGate status and scope
-│   └── pfsense/README.md             # Implemented pfSense policy summary
+│   └── pfsense/                      # Implemented pfSense policy and proposal reference
+│       ├── README.md
+│       └── architecture-proposed.png
 ├── docs/
 │   └── assets/                       # 13 PNGs plus source/attribution index
 │       └── README.md
@@ -226,10 +225,9 @@ The report contains **11 embedded images**; only the **9 technical figures** are
 ├── scripts/
 │   ├── extract-report-assets.py      # Reproduce report images and crops
 │   └── requirements.txt
-├── topology/                         # 6 PNGs plus addressing plan
+├── topology/                         # 5 PNGs plus addressing plan
 │   ├── addressing-plan.md
-│   ├── topology-diagram.png          # Implemented GNS3 topology
-│   └── architecture-proposed.png     # Initial FortiGate design
+│   └── topology-diagram.png          # Implemented pfSense GNS3 topology
 └── verification/                     # 13 PNGs plus commands and results
     ├── verification-commands.md
     ├── bgp-vpnv4.png

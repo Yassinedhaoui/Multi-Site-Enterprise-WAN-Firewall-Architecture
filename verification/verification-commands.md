@@ -4,7 +4,7 @@ Source: report §§ 3.3–3.8 and 3.9.1. Commands below are shown as in the repo
 
 ## Visual evidence
 
-These PNGs are direct crops of CLI text printed in the report, not recreated terminal screenshots. The LDP neighbor image joins two report-page crops with a white separator.
+These PNGs are direct crops of CLI text printed in the report, not recreated terminal screenshots. The LDP neighbor image joins two report-page crops with a white separator. The [pfSense summary](../configs/pfsense/README.md) documents the deployed firewalls; the CLI images below are router/VPCS evidence, not pfSense GUI screenshots.
 
 | Image | Caption |
 | --- | --- |
@@ -19,8 +19,9 @@ These PNGs are direct crops of CLI text printed in the report, not recreated ter
 | [BGP VPNv4 summaries](bgp-vpnv4.png) | R1, R2 and R3 received-prefix counts. |
 | [R3 VRF routing table](vrf-client-routing-table.png) | Datacenter/Tunis DMZ and Mahdia/Djerba LAN routes. |
 | [Datacenter → Tunis ping](ping-datacenter-to-tunis.png) | Five VPCS replies. |
-| [Datacenter → Tunis traceroute](traceroute-datacenter-to-tunis.png) | Seven-hop VPCS trace. |
-| [LAN isolation](lan-isolation.png) | CE-DJERBA → Datacenter LAN gateway; `0/5`. |
+| [Datacenter → Tunis traceroute](traceroute-datacenter-to-tunis.png) | Seven-hop VPCS trace through pfSense-DCI and pfSense-TUNIS. |
+| [LAN isolation](lan-isolation.png) | CE-DJERBA → Datacenter pfSense LAN gateway; `0/5`. |
+| [pfSense WAN reserved-network fix](../docs/assets/pfsense-wan-reserved-networks.png) | Section 3.9.1 report text; not a pfSense GUI screenshot. |
 
 ## 1. CE interfaces and OSPF neighbors
 

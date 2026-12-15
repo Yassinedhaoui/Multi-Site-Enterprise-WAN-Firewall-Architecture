@@ -28,7 +28,7 @@ EMBEDDED = (
     (26, 0, "docs/assets/bgp-mpls-backbone.png", True, None),
     (28, 0, "docs/assets/ospf-multi-area.png", True, None),
     (30, 0, "docs/assets/pfsense-dashboard.png", True, "pfsense"),
-    (32, 0, "topology/architecture-proposed.png", True, None),
+    (32, 0, "configs/pfsense/architecture-proposed.png", True, None),
     (36, 0, "topology/topology-diagram.png", True, None),
 )
 

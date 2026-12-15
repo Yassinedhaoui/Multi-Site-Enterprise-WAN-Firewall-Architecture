@@ -18,6 +18,12 @@ Sources: report §§ 1.3, 1.5, 2.2, 2.6.6, 3.1–3.6 and 3.8–3.9; Tables 3.2�
 | [Security requirements](../../docs/assets/firewall-security-requirements.png) | Section 2.2.1 text: isolation, explicit filtering and source-preserving outbound NAT; requirements are not applied-rule screenshots. |
 | [Generic pfSense dashboard](../../docs/assets/pfsense-dashboard.png) | Figure 2.7: Wikimedia illustration, not the lab configuration; external identifiers and example IPs are redacted. |
 
+### Initial architecture proposal (Figure 2.8)
+
+![Initial architecture proposal retained as a pfSense reference](architecture-proposed.png)
+
+*The report’s original proposal is preserved for comparison; it is not a pfSense configuration screenshot. Its firewall–CE `.1`/`.2` assignments are reversed relative to the implemented pfSense lab. The [addressing plan](../../topology/addressing-plan.md) records the deployed pfSense values.*
+
 ## Interfaces
 
 | Appliance | WAN `em0` | LAN `em1` | OPT1/DMZ `em2` |
